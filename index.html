@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nakaw Young — Salesforce Developer &amp; Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --border: #e2e8f0;
+      --brand: #0176d3;
+      --brand-dark: #014486;
+      --brand-soft: #eef6ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --urgent: #dc2626;
+      --urgent-soft: #fef2f2;
+      --high: #d97706;
+      --high-soft: #fffbeb;
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand-mark {
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand), var(--teal));
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--brand); }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3.75rem 0 2.5rem;
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #0f172a 0%, #132a4a 60%, #0f3d4c 100%);
+      color: #f8fafc;
+      border-radius: 18px;
+      padding: 2.75rem 2.5rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::after {
+      content: '';
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(1, 118, 211, 0.28), transparent 70%);
+      top: -120px;
+      right: -80px;
+      pointer-events: none;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.15rem;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e2e8f0;
+    }
+    .pill-live {
+      background: rgba(21, 128, 61, 0.25);
+      border-color: rgba(74, 222, 128, 0.35);
+      color: #bbf7d0;
+    }
+    .hero h1 {
+      margin: 0 0 0.65rem;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+    }
+    .hero-sub {
+      margin: 0 0 1.6rem;
+      max-width: 720px;
+      font-size: 1.04rem;
+      color: #cbd5e1;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.68rem 1.2rem;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s, background 0.15s, border-color 0.15s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--brand);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #0284c7; }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.18); }
+
+    /* Highlight Metrics */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 1.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .metric-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+    .metric-lbl {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    section { padding: 2.25rem 0; }
+    .section-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      margin-bottom: 0.35rem;
+    }
+    .section-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.5rem;
+    }
+    .section-desc {
+      margin: 0 0 1.4rem;
+      color: var(--muted);
+      max-width: 720px;
+      font-size: 0.96rem;
+    }
+
+    /* Interactive Salesforce Demo */
+    .demo-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .demo-topbar {
+      background: #032d60;
+      color: #ffffff;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .demo-title {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .sf-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .role-switch {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+    }
+    .role-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 7px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .role-btn.active {
+      background: #ffffff;
+      color: #032d60;
+      border-color: #ffffff;
+    }
+    .demo-body { padding: 1.25rem; }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .kpi {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 0.95rem;
+    }
+    .kpi.u { border-left: 4px solid var(--urgent); }
+    .kpi.h { border-left: 4px solid var(--high); }
+    .kpi.r { border-left: 4px solid var(--brand); }
+    .kpi.t { border-left: 4px solid var(--ok); }
+    .kpi-l { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--subtle); font-weight: 600; }
+    .kpi-v { font-size: 1.45rem; font-weight: 800; color: var(--ink); }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .field label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+    .field select {
+      font-family: inherit;
+      font-size: 0.85rem;
+      padding: 0.42rem 0.65rem;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--ink);
+    }
+    .role-banner {
+      font-size: 0.8rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      border: 1px solid #bfdbfe;
+    }
+    .role-banner.restricted {
+      background: var(--high-soft);
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    th {
+      text-align: left;
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--subtle);
+      padding: 0.6rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    td {
+      padding: 0.65rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .b-urgent { background: var(--urgent-soft); color: var(--urgent); }
+    .b-high { background: var(--high-soft); color: var(--high); }
+    .b-routine { background: var(--brand-soft); color: var(--brand); }
+    .b-synced { background: var(--ok-soft); color: var(--ok); }
+    .b-pending { background: var(--high-soft); color: var(--high); }
+    .b-none { background: var(--surface-alt); color: var(--subtle); }
+
+    .act-btn {
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      margin-right: 0.3rem;
+    }
+    .act-btn.primary {
+      background: var(--brand);
+      color: #ffffff;
+      border-color: var(--brand);
+    }
+    .act-btn.primary:hover { background: var(--brand-dark); }
+    .act-btn:hover { background: var(--surface-alt); }
+    .act-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .toast {
+      display: none;
+      margin-bottom: 0.9rem;
+      padding: 0.65rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .toast.show { display: block; }
+    .toast.ok { background: var(--ok-soft); color: var(--ok); border: 1px solid #bbf7d0; }
+    .toast.err { background: var(--urgent-soft); color: var(--urgent); border: 1px solid #fecaca; }
+
+    .demo-footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .demo-footer a {
+      color: var(--brand);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* Project & Experience Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .card-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--subtle);
+      white-space: nowrap;
+    }
+    .card p {
+      margin: 0 0 0.9rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0 2.5rem;
+      margin-top: 1rem;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--subtle);
+    }
+    footer a { color: var(--brand); text-decoration: none; font-weight: 600; }
+
+    @media (max-width: 780px) {
+      .metrics-grid, .kpi-row, .grid-2 { grid-template-columns: 1fr 1fr; }
+      .hero-card { padding: 1.75rem 1.35rem; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 520px) {
+      .metrics-grid, .kpi-row, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand-mark" href="#top"><span class="brand-dot"></span> Nakaw Young</a>
+      <div class="nav-links">
+        <a href="#demo">Live Salesforce Demo</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience &amp; Education</a>
+        <a href="NakawYoung_Salesforce_2027.pdf" target="_blank">Resume PDF</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="pill-row">
+          <span class="pill pill-live">Canadian &amp; US Dual Citizen · Open to Remote</span>
+          <span class="pill">UBC Computer Science + Waterloo Biotech</span>
+          <span class="pill">Salesforce Platform Developer I (In Progress)</span>
+        </div>
+        <h1>Salesforce Developer &amp; Full-Stack Engineer for Healthcare &amp; Enterprise Systems</h1>
+        <p class="hero-sub">
+          I combine Computer Science fundamentals (Java, C#/.NET, SQL, React, Systems) with hands-on clinical operations and oncology research to build secure, bulkified Salesforce applications, LWC interfaces, and REST integrations.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="NakawYoung_Salesforce_2027.pdf" target="_blank">Download Resume (PDF)</a>
+          <a class="btn btn-ghost" href="https://github.com/youngenterprise/clinic-care-sfdx" target="_blank">View Salesforce Repo</a>
+          <a class="btn btn-ghost" href="https://github.com/youngenterprise" target="_blank">GitHub Profile</a>
+          <a class="btn btn-ghost" href="mailto:nakawyoung@gmail.com">nakawyoung@gmail.com</a>
+        </div>
+
+        <div class="metrics-grid">
+          <div>
+            <div class="metric-val">93%</div>
+            <div class="metric-lbl">Org-Wide Apex Coverage (20/20 Passing)</div>
+          </div>
+          <div>
+            <div class="metric-val">Apex + LWC</div>
+            <div class="metric-lbl">Bulkified Triggers, Queueable, Batch, USER_MODE</div>
+          </div>
+          <div>
+            <div class="metric-val">Healthcare</div>
+            <div class="metric-lbl">Kilala Lelum Clinic + BC Children's Hospital</div>
+          </div>
+          <div>
+            <div class="metric-val">US &amp; Canada</div>
+            <div class="metric-lbl">Dual Citizen · Zero Visa Sponsorship Needed</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo">
+      <div class="section-kicker">Interactive Preview</div>
+      <h2 class="section-title">Clinic Care Coordination &amp; Referral Engine (Salesforce DX)</h2>
+      <p class="section-desc">
+        Click through a live simulation of my deployed <code>referralQueueBoard</code> Lightning Web Component. Switch roles to see how <strong>Permission Sets + <code>AccessLevel.USER_MODE</code></strong> enforce least-privilege PHI security, or click <strong>Schedule &amp; Sync</strong> to trigger the async <code>Queueable</code> FHIR-style EHR callout.
+      </p>
+
+      <div class="demo-shell">
+        <div class="demo-topbar">
+          <div class="demo-title">
+            <span>Clinic Referral Triage Queue</span>
+            <span class="sf-badge">LWC · Apex · USER_MODE</span>
+          </div>
+          <div class="role-switch">
+            <span>Simulate Role:</span>
+            <button class="role-btn active" id="btnCoord" onclick="setRole('coordinator')">Care Coordinator</button>
+            <button class="role-btn" id="btnMoa" onclick="setRole('moa')">Intake MOA (Restricted)</button>
+          </div>
+        </div>
+
+        <div class="demo-body">
+          <div id="toast" class="toast" role="status"></div>
+
+          <div class="kpi-row">
+            <div class="kpi u"><div class="kpi-l">Urgent</div><div class="kpi-v" id="kpiUrgent">0</div></div>
+            <div class="kpi h"><div class="kpi-l">High</div><div class="kpi-v" id="kpiHigh">0</div></div>
+            <div class="kpi r"><div class="kpi-l">Routine</div><div class="kpi-v" id="kpiRoutine">0</div></div>
+            <div class="kpi t"><div class="kpi-l">Open Total</div><div class="kpi-v" id="kpiTotal">0</div></div>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter-group">
+              <div class="field">
+                <label for="urgencySel">Filter by Urgency</label>
+                <select id="urgencySel" onchange="render()">
+                  <option value="All">All Urgencies</option>
+                  <option value="Urgent">Urgent</option>
+                  <option value="High">High</option>
+                  <option value="Routine">Routine</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="statusSel">Filter by Status</label>
+                <select id="statusSel" onchange="render()">
+                  <option value="All">Open Queue</option>
+                  <option value="New">New</option>
+                  <option value="In Review">In Review</option>
+                  <option value="Scheduled">Scheduled</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+            </div>
+            <div id="roleBanner" class="role-banner">
+              <strong>Clinic_Care_Coordinator:</strong> View All access + EHR Sync write permission enabled.
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Referral</th>
+                  <th>Patient Code (Risk)</th>
+                  <th>Specialty</th>
+                  <th>Urgency</th>
+                  <th>Status</th>
+                  <th>Due Date</th>
+                  <th>EHR Sync</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="refTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="demo-footer">
+          <span>4 Custom Objects · Master-Detail Roll-Up Summary · Junction Object · 200-Record Bulk Tested · GitHub Actions CI</span>
+          <a href="https://github.com/youngenterprise/clinic-care-sfdx" target="_blank">Inspect Apex, LWC &amp; Tests on GitHub →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-kicker">Engineering Portfolio</div>
+      <h2 class="section-title">Selected Projects</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <h3>Clinic Care Coordination (SFDX)</h3>
+              <span class="card-meta">Salesforce · 2026</span>
+            </div>
+            <p>Full-stack Salesforce DX clinical referral platform with Private OWD, Permission Sets, bulkified TriggerHandler, Queueable FHIR-style REST callouts via Named Credentials, nightly Batch escalation, and SLDS LWC (93% Apex coverage, 20/20 passing).</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Apex</span><span class="tag">LWC</span><span class="tag">SOQL</span><span class="tag">USER_MODE</span><span class="tag">SFDX</span><span class="tag">CI/CD</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <h3>ChillSesh — Campus Social Platform</h3>
+              <span class="card-meta">Founder · 2026</span>
+            </div>
+            <p>Real-time campus events application built on a Supabase PostgreSQL backend with a trust-tier permission model governing user access, live event feeds, and an automated reputation/badge engine.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">PostgreSQL</span><span class="tag">Supabase</span><span class="tag">RBAC</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <h3>Distributed API Platform</h3>
+              <span class="card-meta">Full-Stack · 2025–2026</span>
+            </div>
+            <p>Enterprise RESTful services built across Spring Boot, Java EE, ASP.NET, Django, and Node.js—including a C# .NET ordering backend on MSSQL paired with a React frontend.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">C# .NET</span><span class="tag">MSSQL</span><span class="tag">React</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <h3>Concurrent Systems Runtime</h3>
+              <span class="card-meta">Systems · 2025</span>
+            </div>
+            <p>Multi-threaded C runtime with dynamic thread-pool dispatch, semaphore-based synchronization, and non-blocking async disk I/O—profiled and hardened to eliminate race conditions under heavy load.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">C</span><span class="tag">POSIX Threads</span><span class="tag">Semaphores</span><span class="tag">Async I/O</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-kicker">Domain &amp; Academic Background</div>
+      <h2 class="section-title">Healthcare Experience &amp; Education</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <h3>BC Children's Hospital — Cancer Researcher</h3>
+              <span class="card-meta">Oct 2024 – Present</span>
+            </div>
+            <p>B-cell leukemia research using Eμ-Ret mouse and human cord cell xenograft NSG models; computational analysis of bulk and single-cell RNA-seq datasets in R. Co-first author, <em>Journal of Visualized Experiments (JoVE)</em> (under review).</p>
+          </div>
+          <div class="tags"><span class="tag">Oncology</span><span class="tag">scRNA-seq</span><span class="tag">R</span><span class="tag">JoVE</span></div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <h3>Kilala Lelum Clinic — Medical Office Assistant</h3>
+              <span class="card-meta">Sep 2023 – Present</span>
+            </div>
+            <p>Frontline clinical intake and care-coordination support for nursing and medical teams; manage bookkeeping, specialist referrals, and sensitive patient records in daily healthcare workflows.</p>
+          </div>
+          <div class="tags"><span class="tag">Clinical Workflows</span><span class="tag">Patient Records</span><span class="tag">Healthcare Ops</span></div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <h3>University of British Columbia</h3>
+              <span class="card-meta">Vancouver, BC</span>
+            </div>
+            <p><strong>B.Sc. Computer Science</strong> (in progress) — Relational Databases, Software Engineering, Systems Programming, Concurrent Programming, Memory Safety, Operating Systems, Algorithms.</p>
+          </div>
+          <div class="tags"><span class="tag">Computer Science</span><span class="tag">Databases</span><span class="tag">Systems</span></div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <h3>University of Waterloo</h3>
+              <span class="card-meta">Waterloo, ON</span>
+            </div>
+            <p><strong>B.Sc. Honours Science &amp; Business (Biotechnology)</strong> — Combining life-sciences training with business operations, analytics, and commercialization.</p>
+          </div>
+          <div class="tags"><span class="tag">Biotechnology</span><span class="tag">Science &amp; Business</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Nakaw Young · Vancouver, BC · Canadian &amp; US Dual Citizen ·
+      <a href="mailto:nakawyoung@gmail.com">nakawyoung@gmail.com</a> ·
+      <a href="https://github.com/youngenterprise" target="_blank">github.com/youngenterprise</a>
+    </div>
+  </footer>
+
+  <script>
+    let currentRole = 'coordinator';
+    let rows = [
+      { id: 'REF-00000', owner: 'other', patient: 'DEMO-PT-101', risk: 'Critical', specialty: 'Oncology', urgency: 'Urgent', status: 'New', due: '2026-12-29', sync: 'Not Synced' },
+      { id: 'REF-00001', owner: 'other', patient: 'DEMO-PT-103', risk: 'Critical', specialty: 'Hematology', urgency: 'Urgent', status: 'New', due: '2026-12-30', sync: 'Not Synced' },
+      { id: 'REF-00002', owner: 'moa',   patient: 'DEMO-PT-102', risk: 'High',     specialty: 'Cardiology', urgency: 'High', status: 'In Review', due: '2027-01-04', sync: 'Not Synced' },
+      { id: 'REF-00003', owner: 'moa',   patient: 'DEMO-PT-102', risk: 'High',     specialty: 'Primary Care', urgency: 'Routine', status: 'New', due: '2027-01-11', sync: 'Not Synced' }
+    ];
+
+    function showToast(msg, isError) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'toast show ' + (isError ? 'err' : 'ok');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.className = 'toast'; }, 4200);
+    }
+
+    function setRole(role) {
+      currentRole = role;
+      document.getElementById('btnCoord').classList.toggle('active', role === 'coordinator');
+      document.getElementById('btnMoa').classList.toggle('active', role === 'moa');
+      const banner = document.getElementById('roleBanner');
+      if (role === 'coordinator') {
+        banner.className = 'role-banner';
+        banner.innerHTML = '<strong>Clinic_Care_Coordinator:</strong> View All access + EHR Sync write permission enabled.';
+      } else {
+        banner.className = 'role-banner restricted';
+        banner.innerHTML = '<strong>Clinic_Intake_MOA:</strong> Private OWD (own records only) + <code>EHR_Sync_Status__c</code> read-only under <code>USER_MODE</code>.';
+      }
+      render();
+    }
+
+    function scheduleAndSync(refId) {
+      if (currentRole === 'moa') {
+        showToast('Blocked by AccessLevel.USER_MODE: Clinic_Intake_MOA lacks Edit FLS on Referral__c.EHR_Sync_Status__c.', true);
+        return;
+      }
+      const r = rows.find(x => x.id === refId);
+      if (!r) return;
+      r.status = 'Scheduled';
+      r.sync = 'Pending';
+      render();
+      showToast(refId + ' moved to Scheduled — EhrReferralSyncQueueable enqueued after DB commit...', false);
+      setTimeout(() => {
+        r.sync = 'Synced';
+        render();
+        showToast(refId + ' EHR sync complete (HTTP 200 OK → EHR-' + refId + ').', false);
+      }, 1100);
+    }
+
+    function markComplete(refId) {
+      const r = rows.find(x => x.id === refId);
+      if (!r) return;
+      r.status = 'Completed';
+      render();
+      showToast(refId + ' updated to Completed via AccessLevel.USER_MODE.', false);
+    }
+
+    function badgeUrgency(u) {
+      if (u === 'Urgent') return 'badge b-urgent';
+      if (u === 'High') return 'badge b-high';
+      return 'badge b-routine';
+    }
+
+    function badgeSync(s) {
+      if (s === 'Synced') return 'badge b-synced';
+      if (s === 'Pending') return 'badge b-pending';
+      return 'badge b-none';
+    }
+
+    function render() {
+      const uFilter = document.getElementById('urgencySel').value;
+      const sFilter = document.getElementById('statusSel').value;
+
+      const roleVisible = rows.filter(r => currentRole === 'coordinator' || r.owner === 'moa');
+      const openRows = roleVisible.filter(r => r.status !== 'Completed');
+
+      document.getElementById('kpiUrgent').textContent = openRows.filter(r => r.urgency === 'Urgent').length;
+      document.getElementById('kpiHigh').textContent = openRows.filter(r => r.urgency === 'High').length;
+      document.getElementById('kpiRoutine').textContent = openRows.filter(r => r.urgency === 'Routine').length;
+      document.getElementById('kpiTotal').textContent = openRows.length;
+
+      const filtered = roleVisible.filter(r => {
+        const matchU = uFilter === 'All' || r.urgency === uFilter;
+        const matchS = sFilter === 'All' ? r.status !== 'Completed' : r.status === sFilter;
+        return matchU && matchS;
+      });
+
+      const tbody = document.getElementById('refTableBody');
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#64748b;padding:1.5rem;">No referrals match the selected filters.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = filtered.map(r => `
+        <tr>
+          <td><strong>${r.id}</strong></td>
+          <td>${r.patient} (${r.risk})</td>
+          <td>${r.specialty}</td>
+          <td><span class="${badgeUrgency(r.urgency)}">${r.urgency}</span></td>
+          <td>${r.status}</td>
+          <td>${r.due}</td>
+          <td><span class="${badgeSync(r.sync)}">${r.sync}</span></td>
+          <td>
+            <button class="act-btn primary" onclick="scheduleAndSync('${r.id}')">Schedule &amp; Sync</button>
+            <button class="act-btn" onclick="markComplete('${r.id}')">Complete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    render();
+  </script>
+</body>
+</html>
