@@ -545,12 +545,12 @@
 
         <div class="metrics-grid">
           <div>
-            <div class="metric-val">93%</div>
-            <div class="metric-lbl">Org-Wide Apex Coverage (20/20 Passing)</div>
+            <div class="metric-val">92%</div>
+            <div class="metric-lbl">Org-Wide Apex Coverage (30/30 Passing)</div>
           </div>
           <div>
-            <div class="metric-val">Apex + LWC</div>
-            <div class="metric-lbl">Bulkified Triggers, Queueable, Batch, USER_MODE</div>
+            <div class="metric-val">Apex · LWC · Python</div>
+            <div class="metric-lbl">Platform Events, REST, Flow, FastAPI, Docker</div>
           </div>
           <div>
             <div class="metric-val">Healthcare</div>
@@ -654,13 +654,26 @@
         <div class="card">
           <div>
             <div class="card-top">
-              <h3>Clinic Care Coordination (SFDX)</h3>
-              <span class="card-meta">Salesforce · 2026</span>
+              <h3><a href="https://github.com/youngenterprise/clinic-care-sfdx" target="_blank" style="color:inherit;text-decoration:none;">Clinic Care Coordination (SFDX) ↗</a></h3>
+              <span class="card-meta">Salesforce · 2026–2027</span>
             </div>
-            <p>Full-stack Salesforce DX clinical referral platform with Private OWD, Permission Sets, bulkified TriggerHandler, Queueable FHIR-style REST callouts via Named Credentials, nightly Batch escalation, and SLDS LWC (93% Apex coverage, 20/20 passing).</p>
+            <p>Full-stack Salesforce DX clinical referral platform with Private OWD, Permission Sets, bulkified TriggerHandler, Queueable FHIR-style REST callouts, inbound Apex REST API, Platform Event + <code>lightning/empApi</code> live LWC refresh, and Record-Triggered Flow + <code>@InvocableMethod</code> (92% coverage, 30/30 passing).</p>
           </div>
           <div class="tags">
-            <span class="tag">Apex</span><span class="tag">LWC</span><span class="tag">SOQL</span><span class="tag">USER_MODE</span><span class="tag">SFDX</span><span class="tag">CI/CD</span>
+            <span class="tag">Apex</span><span class="tag">LWC</span><span class="tag">empApi</span><span class="tag">REST API</span><span class="tag">Flow</span><span class="tag">USER_MODE</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <h3><a href="https://github.com/youngenterprise/ehr-gateway-fastapi" target="_blank" style="color:inherit;text-decoration:none;">EHR Referral Gateway (FastAPI) ↗</a></h3>
+              <span class="card-meta">Python · 2027</span>
+            </div>
+            <p>Companion FHIR-inspired microservice paired with <code>clinic-care-sfdx</code>. Ingests Salesforce <code>ServiceRequest</code> payloads idempotently into PostgreSQL (SQLAlchemy 2.0), enforces optional <code>X-API-Key</code> auth, and forwards inbound referrals back into Salesforce's Apex REST API (Docker Compose + CI, 9/9 <code>pytest</code> passing).</p>
+          </div>
+          <div class="tags">
+            <span class="tag">FastAPI</span><span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">SQLAlchemy</span><span class="tag">Docker</span><span class="tag">pytest</span>
           </div>
         </div>
 
